@@ -227,6 +227,10 @@ pub async fn run(options: Options) -> Result<()> {
                 }
                 Ok(())
             });
+            // A fatal error, such as a rejected key, stops the run instead of queueing more work.
+            while let Some(done) = tasks.try_join_next() {
+                done??;
+            }
             while tasks.len() > options.concurrency * 4 {
                 if let Some(done) = tasks.join_next().await {
                     done??;
