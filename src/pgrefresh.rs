@@ -23,6 +23,8 @@ const RETRIES: u32 = 3;
 pub struct Options {
     pub dsn: String,
     pub stale_days: u32,
+    /// Also take rows that will pass the cutoff within this many hours.
+    pub lead_hours: u32,
     pub tmdb_api_key: Option<String>,
     pub fanart_api_key: Option<String>,
     pub fanart_client_key: Option<String>,
@@ -62,6 +64,12 @@ pub fn request_url(
         }
         _ => None,
     }
+}
+
+/// How old a row must be to be fetched again: the stale age minus the lead time, so a
+/// row is renewed shortly before it would be served as stale.
+pub fn cutoff_seconds(stale_days: u32, lead_hours: u32) -> f64 {
+    (f64::from(stale_days) * 24.0 - f64::from(lead_hours)).max(0.0) * 3600.0
 }
 
 enum Fetched {
@@ -130,21 +138,22 @@ pub async fn run(options: Options) -> Result<()> {
     });
     let pg = Arc::new(pg);
 
-    let days = f64::from(options.stale_days);
+    let cutoff_secs = cutoff_seconds(options.stale_days, options.lead_hours);
+    let days = cutoff_secs / 86400.0;
     let total: i64 = pg
         .query_one(
-            "select count(*) from api_cache where fetched_at < now() - make_interval(days => $1::int)",
-            &[&(options.stale_days as i32)],
+            "select count(*) from api_cache where fetched_at < now() - make_interval(secs => $1::double precision)",
+            &[&cutoff_secs],
         )
         .await
         .context("count stale rows")?
         .get(0);
-    info!("{total} rows are older than {days} days");
+    info!("{total} rows are older than {days:.2} days");
     if options.dry_run {
         for row in pg
             .query(
-                "select host, count(*) from api_cache where fetched_at < now() - make_interval(days => $1::int) group by 1 order by 2 desc",
-                &[&(options.stale_days as i32)],
+                "select host, count(*) from api_cache where fetched_at < now() - make_interval(secs => $1::double precision) group by 1 order by 2 desc",
+                &[&cutoff_secs],
             )
             .await?
         {
@@ -175,8 +184,8 @@ pub async fn run(options: Options) -> Result<()> {
         // Walks the primary key, so rows that stay stale (a 404, a failure) are visited once.
         let rows = pg
             .query(
-                "select key from api_cache where key > $1 and fetched_at < now() - make_interval(days => $2::int) order by key limit $3",
-                &[&last_key, &(options.stale_days as i32), &PAGE_SIZE],
+                "select key from api_cache where key > $1 and fetched_at < now() - make_interval(secs => $2::double precision) order by key limit $3",
+                &[&last_key, &cutoff_secs, &PAGE_SIZE],
             )
             .await
             .context("read stale rows")?;
@@ -253,6 +262,13 @@ pub async fn run(options: Options) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_lead_time_moves_the_cutoff_earlier() {
+        assert_eq!(cutoff_seconds(7, 0), 7.0 * 86400.0);
+        assert_eq!(cutoff_seconds(7, 24), 6.0 * 86400.0);
+        assert_eq!(cutoff_seconds(0, 24), 0.0);
+    }
 
     #[test]
     fn tmdb_key_gets_the_api_key_appended() {

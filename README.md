@@ -69,7 +69,7 @@ CoreELEC, LibreELEC, or OpenELEC. On an appliance, TMDBHelper must have created
 | `metadata` | The default. Crawls TMDB and writes `ItemDetails.db`, starting from TMDB's trending and popular lists and following credits, similar titles, recommendations, filmographies, and collections up to two hops away. It also fetches every season and episode of each show. With `--all-ids`, it queues everything in TMDB's daily ID lists. |
 | `images` | Reads every art path from `ItemDetails.db`, downloads each image at `original` size, saves it in the images folder, and registers every URL TMDBHelper can request in `Textures13.db`, so Kodi gets a cache hit at any `artwork_quality` setting. |
 | `fanart` | Fetches fanart.tv art for the movies and shows in `ItemDetails.db`. TMDBHelper needs this when its fanart.tv lookup is on, or it ignores those rows. |
-| `pg-refresh` | Fetches again every row in a Postgres `api_cache` table that's older than `--stale-days`, 7 by default. The table holds TMDB and fanart.tv responses keyed by host, path, and query, and a caching proxy serves from it. warmup-rs rebuilds each URL from its key, fetches it with your API keys, and replaces the stored body. Use `--dry-run` to count the stale rows first. |
+| `pg-refresh` | Fetches again every row in a Postgres `api_cache` table that's older than `--stale-days`, which is 7 by default, minus `--lead-hours`, which is 24 by default. That renews rows shortly before they expire. The table holds TMDB and fanart.tv responses keyed by host, path, and query, and a caching proxy serves from it. warmup-rs rebuilds each URL from its key, fetches it with your API keys, and replaces the stored body. Use `--dry-run` to count the stale rows first. |
 | `smoke` | Opens an in-memory SQLite database, builds an HTTP client, and exits. Use it to check that the binary runs on a device. |
 
 Both real modes are restart-safe, and you can run them at the same time. See
@@ -89,6 +89,7 @@ text.
 | `--fanart-client-key` | `WARMUP_FANART_CLIENT_KEY` | None |
 | `--pg-dsn` | `WARMUP_PG_DSN` | Required in `pg-refresh` mode |
 | `--stale-days` | `WARMUP_STALE_DAYS` | `7` |
+| `--lead-hours` | `WARMUP_LEAD_HOURS` | `24`, `pg-refresh` mode only |
 | `--dry-run` | `WARMUP_DRY_RUN` | Off |
 | `--concurrency` | `WARMUP_CONCURRENCY` | `20` |
 | `--language` | `WARMUP_LANGUAGE` | `en-US` |

@@ -115,6 +115,11 @@ struct Args {
     #[arg(long, env = "WARMUP_STALE_DAYS", default_value_t = 7, value_parser = clap::value_parser!(u32).range(0..=3650))]
     stale_days: u32,
 
+    /// pg-refresh mode also fetches again rows that will pass --stale-days within this many hours,
+    /// so a row is renewed before it expires.
+    #[arg(long, env = "WARMUP_LEAD_HOURS", default_value_t = 24, value_parser = clap::value_parser!(u32).range(0..=8760))]
+    lead_hours: u32,
+
     /// In pg-refresh mode, count the stale rows and stop without calling TMDB or fanart.tv.
     #[arg(long, env = "WARMUP_DRY_RUN")]
     dry_run: bool,
@@ -247,6 +252,7 @@ async fn main() -> anyhow::Result<()> {
             warmup_rs::pgrefresh::run(warmup_rs::pgrefresh::Options {
                 dsn: args.pg_dsn.unwrap_or_default(),
                 stale_days: args.stale_days,
+                lead_hours: args.lead_hours,
                 tmdb_api_key: args.tmdb_api_key,
                 fanart_api_key: args.fanart_api_key,
                 fanart_client_key: args.fanart_client_key,
