@@ -24,6 +24,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 fs2 = "0.4"
 futures = "0.3"
 tokio-util = { version = "0.7", features = ["rt"] }
+tokio-postgres = "0.7"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 libc = "0.2"

@@ -5,6 +5,7 @@ pub mod http;
 pub mod id;
 pub mod images;
 pub mod paths;
+pub mod pgrefresh;
 pub mod seed;
 pub mod state;
 pub mod upgrade;

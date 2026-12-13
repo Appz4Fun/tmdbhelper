@@ -33,6 +33,8 @@ enum Mode {
     Smoke,
     /// copy an older ItemDetails.db into a new file with the current schema.
     Upgrade,
+    /// fetch again every row in a Postgres API cache that is older than --stale-days.
+    PgRefresh,
 }
 
 #[derive(Parser, Debug)]
@@ -103,6 +105,24 @@ struct Args {
     /// never changes it. Defaults to ItemDetails.v<version>.db next to it.
     #[arg(long, env = "WARMUP_UPGRADE_TO")]
     upgrade_to: Option<PathBuf>,
+
+    /// Postgres connection string for pg-refresh mode, for example
+    /// "host=db port=5432 dbname=tmdb user=tmdb password=...".
+    #[arg(long, env = "WARMUP_PG_DSN", hide_env_values = true)]
+    pg_dsn: Option<String>,
+
+    /// pg-refresh mode fetches again the cache rows older than this many days.
+    #[arg(long, env = "WARMUP_STALE_DAYS", default_value_t = 7, value_parser = clap::value_parser!(u32).range(0..=3650))]
+    stale_days: u32,
+
+    /// pg-refresh mode also fetches again rows that will pass --stale-days within this many hours,
+    /// so a row is renewed before it expires.
+    #[arg(long, env = "WARMUP_LEAD_HOURS", default_value_t = 24, value_parser = clap::value_parser!(u32).range(0..=8760))]
+    lead_hours: u32,
+
+    /// In pg-refresh mode, count the stale rows and stop without calling TMDB or fanart.tv.
+    #[arg(long, env = "WARMUP_DRY_RUN")]
+    dry_run: bool,
 }
 
 #[tokio::main]
@@ -126,6 +146,14 @@ async fn main() -> anyhow::Result<()> {
             "fanart mode needs a fanart.tv API key: set --fanart-api-key or WARMUP_FANART_API_KEY"
         );
     }
+    if args.mode == Mode::PgRefresh {
+        if args.pg_dsn.is_none() {
+            anyhow::bail!("pg-refresh mode needs --pg-dsn or WARMUP_PG_DSN");
+        }
+        if !args.dry_run && args.tmdb_api_key.is_none() && args.fanart_api_key.is_none() {
+            anyhow::bail!("pg-refresh mode needs a TMDB or fanart.tv API key");
+        }
+    }
     let concurrency = args.concurrency as usize;
     let batch_size = args.batch_size as usize;
     let min_free_bytes = args.min_free_gb * 1024 * 1024 * 1024;
@@ -148,7 +176,9 @@ async fn main() -> anyhow::Result<()> {
         batch_size
     );
 
-    if !matches!(args.mode, Mode::Smoke | Mode::Upgrade) && platform == Platform::Desktop {
+    if !matches!(args.mode, Mode::Smoke | Mode::Upgrade | Mode::PgRefresh)
+        && platform == Platform::Desktop
+    {
         paths::ensure_dirs(&paths)?;
         if paths::create_item_details_if_missing(&paths.item_details_db)? {
             info!(
@@ -217,6 +247,19 @@ async fn main() -> anyhow::Result<()> {
                 warmup_rs::upgrade::run(&paths.item_details_db, &target)
             })
             .await??;
+        }
+        Mode::PgRefresh => {
+            warmup_rs::pgrefresh::run(warmup_rs::pgrefresh::Options {
+                dsn: args.pg_dsn.unwrap_or_default(),
+                stale_days: args.stale_days,
+                lead_hours: args.lead_hours,
+                tmdb_api_key: args.tmdb_api_key,
+                fanart_api_key: args.fanart_api_key,
+                fanart_client_key: args.fanart_client_key,
+                concurrency,
+                dry_run: args.dry_run,
+            })
+            .await?;
         }
         Mode::Smoke => {
             let _ = rusqlite::Connection::open_in_memory()?;
