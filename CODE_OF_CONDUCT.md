@@ -1,3 +1,5 @@
+<!-- vale off -->
+<!-- Verbatim Contributor Covenant 2.0. Keep its wording, so GitHub still recognizes it. -->
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge

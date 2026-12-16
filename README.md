@@ -2,8 +2,8 @@
 
 A small, static Rust binary that builds the two caches used by Kodi's
 [TMDBHelper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper)
-add-on by writing directly to SQLite. It doesn't use JSON-RPC, the Python
-add-on, or Kodi itself.
+add-on by writing directly to SQLite. It doesn't use Kodi's JSON Remote
+Procedure Call (RPC) interface, the Python add-on, or Kodi itself.
 
 1. **`ItemDetails.db`**: TMDBHelper's metadata cache, about 30 tables such as
    `movie`, `tvshow`, `season`, `episode`, `person`, `castmember`, and `art`.
@@ -19,7 +19,7 @@ goes through Python and JSON-RPC. warmup-rs skips that layer and writes the same
 rows TMDBHelper writes. It fetches each item from TMDB with
 `append_to_response`, so one request returns images, videos, credits, external
 IDs, translations, keywords, similar titles, recommendations, and watch
-providers. On a 4-core ARM box with a USB 3.0 SSD, it warms about 40 metadata
+providers. On a 4-core arm64 box with a USB 3.0 SSD, it warms about 40 metadata
 items and 45 images a second.
 
 ## Quick start
