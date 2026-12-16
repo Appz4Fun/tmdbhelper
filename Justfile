@@ -6,7 +6,7 @@ image := "warmup-rs"
 target_x86 := "x86_64-unknown-linux-musl"
 target_arm := "aarch64-unknown-linux-musl"
 target_win := "x86_64-pc-windows-gnu"
-prose := "README.md TODO.md site/content"
+prose := "README.md TODO.md CONTRIBUTING.md SECURITY.md SUPPORT.md .github/PULL_REQUEST_TEMPLATE.md site/content"
 # cross needs the rustup toolchain, so ~/.cargo/bin goes ahead of a system Rust, such as Homebrew Rust.
 cross := 'env PATH="$HOME/.cargo/bin:$PATH" cross'
 

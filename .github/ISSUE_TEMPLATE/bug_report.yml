@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a crash, wrong data in a cache, or other unexpected behavior in warmup-rs.
+labels: ['bug']
+body:
+  - type: checkboxes
+    attributes:
+      label: Existing issues
+      description: Search the [open and closed issues](https://github.com/Appz4Fun/tmdbhelper/issues?q=is%3Aissue) first. The problem might already be fixed.
+      options:
+        - label: I searched the open and closed issues.
+          required: true
+  - type: input
+    attributes:
+      label: warmup-rs version
+      description: The commit, the opkg package version, or the Docker tag.
+      placeholder: main @ b5bc71b
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Install method
+      options:
+        - opkg (Entware)
+        - Docker
+        - Built from source
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Mode
+      options:
+        - metadata
+        - images
+        - fanart
+        - pg-refresh
+        - smoke
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Environment
+      description: The system that warmup-rs runs on.
+      placeholder: |
+        Device and OS: CoreELEC 21 on an arm64 box
+        Storage: USB 3.0 SSD
+        TMDBHelper version: 6.21.5
+        Flags and WARMUP_ variables, with keys removed:
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened
+      description: A short description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `warmup-rs --mode=...`
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Logs
+      description: The log lines around the problem. Remove API keys, connection strings, and server addresses.
+      render: text

@@ -157,8 +157,11 @@ Run `just test`, `just lint`, and `just vale-lint` before you open a pull
 request. All hand-written text, including the docs, `--help`, the recipe list,
 and log messages, follows the
 [Google developer documentation style guide](https://developers.google.com/style).
-Text that comes from TMDB isn't checked. See
-[Contributing](https://appz4fun.github.io/tmdbhelper/contributing.html).
+Text that comes from TMDB isn't checked. See [CONTRIBUTING.md](CONTRIBUTING.md)
+and the docs site's
+[Contributing](https://appz4fun.github.io/tmdbhelper/contributing.html) page.
+For help, see [SUPPORT.md](SUPPORT.md). Report security problems privately, as
+[SECURITY.md](SECURITY.md) describes.
 
 ### Claude Code MCP server
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and setup help
+    url: https://github.com/Appz4Fun/tmdbhelper/blob/main/SUPPORT.md
+    about: Read the support guide before you open a bug about installation or configuration.
+  - name: Security issue
+    url: https://github.com/Appz4Fun/tmdbhelper/security/advisories/new
+    about: Report vulnerabilities privately through GitHub security advisories.

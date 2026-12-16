@@ -66,7 +66,7 @@ jobs:
           python scripts/help-to-md.py < site/data/help.txt > target/vale/help.md
           python scripts/extract-strings.py src target/vale/strings.md
           vale --version
-          vale --minAlertLevel=warning --output=line README.md TODO.md site/content target/vale/help.md target/vale/strings.md | tee "$RUNNER_TEMP/vale.txt"
+          vale --minAlertLevel=warning --output=line README.md TODO.md CONTRIBUTING.md SECURITY.md SUPPORT.md .github/PULL_REQUEST_TEMPLATE.md site/content target/vale/help.md target/vale/strings.md | tee "$RUNNER_TEMP/vale.txt"
           if [ -s "$RUNNER_TEMP/vale.txt" ]; then
             echo "::error::Vale found prose problems. Fix them or add the word to the WarmupRs vocabulary."
             exit 1
