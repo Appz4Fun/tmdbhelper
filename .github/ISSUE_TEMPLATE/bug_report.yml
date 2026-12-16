@@ -34,7 +34,9 @@ body:
         - images
         - fanart
         - pg-refresh
+        - upgrade
         - smoke
+        - Not specific to a mode
     validations:
       required: true
   - type: textarea
