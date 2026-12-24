@@ -93,7 +93,7 @@ Options:
           [env: WARMUP_UPGRADE_TO=]
 
       --pg-dsn <PG_DSN>
-          Postgres connection string for pg-refresh mode, for example "host=db port=5432 dbname=tmdb user=tmdb password=..."
+          Postgres connection string for pg-refresh mode, for example `host=db port=5432 dbname=tmdb user=tmdb password=secret`
           
           [env: WARMUP_PG_DSN]
 
@@ -104,7 +104,7 @@ Options:
           [default: 7]
 
       --lead-hours <LEAD_HOURS>
-          pg-refresh mode also fetches again rows that will pass --stale-days within this many hours, so a row is renewed before it expires
+          pg-refresh mode also fetches again rows that pass --stale-days within this many hours, so a row is renewed before it expires
           
           [env: WARMUP_LEAD_HOURS=]
           [default: 24]
