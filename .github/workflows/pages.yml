@@ -81,12 +81,12 @@ jobs:
       - name: Build the opkg feed
         run: |
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends qemu-user-static
+          sudo apt-get install --yes --no-install-recommends qemu-user
           python -m pip install ziglang==0.13.0.post1
           cargo install --locked cargo-zigbuild --version 0.24.1
           rustup target add aarch64-unknown-linux-musl
           cargo zigbuild --release --locked --target aarch64-unknown-linux-musl
-          qemu-aarch64-static target/aarch64-unknown-linux-musl/release/warmup-rs --mode=smoke
+          qemu-aarch64 target/aarch64-unknown-linux-musl/release/warmup-rs --mode=smoke
           python scripts/build-ipk.py --binary target/aarch64-unknown-linux-musl/release/warmup-rs --out "$RUNNER_TEMP/site/opkg"
 
       - name: Upload Pages artifact
