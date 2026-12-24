@@ -39,3 +39,4 @@ passthrough
 zsh
 opkg
 Entware
+Postgres
