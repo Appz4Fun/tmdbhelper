@@ -7,11 +7,12 @@ Options:
           Run mode
 
           Possible values:
-          - metadata: crawl TMDB and write ItemDetails.db
-          - images:   download artwork and register it in Textures13.db
-          - fanart:   fetch fanart.tv art for the movies and shows in ItemDetails.db
-          - smoke:    check that the binary runs, then exit without side effects
-          - upgrade:  copy an older ItemDetails.db into a new file with the current schema
+          - metadata:   crawl TMDB and write ItemDetails.db
+          - images:     download artwork and register it in Textures13.db
+          - fanart:     fetch fanart.tv art for the movies and shows in ItemDetails.db
+          - smoke:      check that the binary runs, then exit without side effects
+          - upgrade:    copy an older ItemDetails.db into a new file with the current schema
+          - pg-refresh: fetch again every row in a Postgres API cache that is older than --stale-days
           
           [env: WARMUP_MODE=]
           [default: metadata]
@@ -90,6 +91,28 @@ Options:
           Where upgrade mode writes the new file. It reads --item-details-db and never changes it. Defaults to ItemDetails.v<version>.db next to it
           
           [env: WARMUP_UPGRADE_TO=]
+
+      --pg-dsn <PG_DSN>
+          Postgres connection string for pg-refresh mode, for example `host=db port=5432 dbname=tmdb user=tmdb password=secret`
+          
+          [env: WARMUP_PG_DSN]
+
+      --stale-days <STALE_DAYS>
+          pg-refresh mode fetches again the cache rows older than this many days
+          
+          [env: WARMUP_STALE_DAYS=]
+          [default: 7]
+
+      --lead-hours <LEAD_HOURS>
+          pg-refresh mode also fetches again rows that pass --stale-days within this many hours, so a row is renewed before it expires
+          
+          [env: WARMUP_LEAD_HOURS=]
+          [default: 24]
+
+      --dry-run
+          In pg-refresh mode, count the stale rows and stop without calling TMDB or fanart.tv
+          
+          [env: WARMUP_DRY_RUN=]
 
   -h, --help
           Print help (see a summary with '-h')
