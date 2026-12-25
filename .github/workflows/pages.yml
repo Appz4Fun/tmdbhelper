@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: [self-hosted, home-linux]
+    runs-on: ubuntu-latest
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -81,12 +81,12 @@ jobs:
       - name: Build the opkg feed
         run: |
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends qemu-user-static
+          sudo apt-get install --yes --no-install-recommends qemu-user
           python -m pip install ziglang==0.13.0.post1
           cargo install --locked cargo-zigbuild --version 0.24.1
           rustup target add aarch64-unknown-linux-musl
           cargo zigbuild --release --locked --target aarch64-unknown-linux-musl
-          qemu-aarch64-static target/aarch64-unknown-linux-musl/release/warmup-rs --mode=smoke
+          qemu-aarch64 target/aarch64-unknown-linux-musl/release/warmup-rs --mode=smoke
           python scripts/build-ipk.py --binary target/aarch64-unknown-linux-musl/release/warmup-rs --out "$RUNNER_TEMP/site/opkg"
 
       - name: Upload Pages artifact
@@ -98,7 +98,7 @@ jobs:
   deploy:
     needs: build
     if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
-    runs-on: [self-hosted, home-linux]
+    runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write

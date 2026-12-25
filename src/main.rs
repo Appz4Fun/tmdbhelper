@@ -107,7 +107,7 @@ struct Args {
     upgrade_to: Option<PathBuf>,
 
     /// Postgres connection string for pg-refresh mode, for example
-    /// "host=db port=5432 dbname=tmdb user=tmdb password=...".
+    /// `host=db port=5432 dbname=tmdb user=tmdb password=secret`.
     #[arg(long, env = "WARMUP_PG_DSN", hide_env_values = true)]
     pg_dsn: Option<String>,
 
@@ -115,7 +115,7 @@ struct Args {
     #[arg(long, env = "WARMUP_STALE_DAYS", default_value_t = 7, value_parser = clap::value_parser!(u32).range(0..=3650))]
     stale_days: u32,
 
-    /// pg-refresh mode also fetches again rows that will pass --stale-days within this many hours,
+    /// pg-refresh mode also fetches again rows that pass --stale-days within this many hours,
     /// so a row is renewed before it expires.
     #[arg(long, env = "WARMUP_LEAD_HOURS", default_value_t = 24, value_parser = clap::value_parser!(u32).range(0..=8760))]
     lead_hours: u32,
