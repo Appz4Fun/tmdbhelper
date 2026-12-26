@@ -9,3 +9,5 @@
 
 # macOS Finder
 .DS_Store
+.wrangler/
+/build/site/
