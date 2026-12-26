@@ -1,5 +1,10 @@
 # warmup-rs
 
+<a href="https://tmdbhelper.xbmc4lyfe.com/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://appz4fun.xbmc4lyfe.com/assets/cards/warmup-rs-dark.svg">
+  <img src="https://appz4fun.xbmc4lyfe.com/assets/cards/warmup-rs-light.svg" width="49%" alt="Open the project site">
+</picture></a>
+
 A small, static Rust binary that builds the two caches used by Kodi's
 [TMDBHelper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper)
 add-on by writing directly to SQLite. It doesn't use Kodi's JSON Remote
@@ -10,7 +15,7 @@ Procedure Call (RPC) interface, the Python add-on, or Kodi itself.
 2. **`Textures13.db` and the thumbnails folder**: Kodi's image cache, so the
    interface never has to fetch artwork on demand.
 
-Full documentation: <https://appz4fun.github.io/tmdbhelper/>
+Full documentation: <https://tmdbhelper.xbmc4lyfe.com/>
 
 ## Why
 
@@ -34,7 +39,7 @@ export WARMUP_TMDB_API_KEY=<your key>
 The key is the v3 **API Key** from **Settings > API** on
 [themoviedb.org](https://www.themoviedb.org), and it's the only credential you
 need. To keep it out of your shell history, see
-[Save the key](https://appz4fun.github.io/tmdbhelper/quick-start.html#save-the-key).
+[Save the key](https://tmdbhelper.xbmc4lyfe.com/quick-start.html#save-the-key).
 
 On Windows, macOS, and desktop Linux, everything goes under `./output` in the
 current folder:
@@ -73,7 +78,7 @@ CoreELEC, LibreELEC, or OpenELEC. On an appliance, TMDBHelper must have created
 | `smoke` | Opens an in-memory SQLite database, builds an HTTP client, and exits. Use it to check that the binary runs on a device. |
 
 Both real modes are restart-safe, and you can run them at the same time. See
-[How it works](https://appz4fun.github.io/tmdbhelper/how-it-works.html) for
+[How it works](https://tmdbhelper.xbmc4lyfe.com/how-it-works.html) for
 the crawl order, batching, and image naming.
 
 ## Options
@@ -125,7 +130,7 @@ The [Justfile](Justfile) wraps the usual commands. Run `just` to list them.
 
 On CoreELEC with Entware, install the opkg package. Its feed and the setup steps
 are on the
-[Entware package](https://appz4fun.github.io/tmdbhelper/opkg.html) page.
+[Entware package](https://tmdbhelper.xbmc4lyfe.com/opkg.html) page.
 
 To deploy by hand:
 
@@ -140,7 +145,7 @@ ssh root@coreelec.local '/storage/tmdb/warmup-rs --mode=smoke'
 The repository ships one systemd unit,
 [`tmdbhelper-warmup-rs.service`](tmdbhelper-warmup-rs.service), which runs
 metadata mode at low CPU and I/O priority. Add your API key to it, and see
-[Run it on a Kodi box](https://appz4fun.github.io/tmdbhelper/kodi-box.html)
+[Run it on a Kodi box](https://tmdbhelper.xbmc4lyfe.com/kodi-box.html)
 for a second unit that runs images mode.
 
 ## SSD TRIM helpers
@@ -159,7 +164,7 @@ and log messages, follows the
 [Google developer documentation style guide](https://developers.google.com/style).
 Text that comes from TMDB isn't checked. See [CONTRIBUTING.md](CONTRIBUTING.md)
 and the docs site's
-[Contributing](https://appz4fun.github.io/tmdbhelper/contributing.html) page.
+[Contributing](https://tmdbhelper.xbmc4lyfe.com/contributing.html) page.
 For help, see [SUPPORT.md](SUPPORT.md). Report security problems privately, as
 [SECURITY.md](SECURITY.md) describes.
 

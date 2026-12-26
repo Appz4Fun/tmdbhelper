@@ -2,7 +2,7 @@
 
 The full guide, including the schema-change steps, the release flow, and how the
 docs site builds, is on the docs site's
-[Contributing](https://appz4fun.github.io/tmdbhelper/contributing.html) page.
+[Contributing](https://tmdbhelper.xbmc4lyfe.com/contributing.html) page.
 The rules for code changes, including the design system, are in
 [AGENTS.md](AGENTS.md).
 

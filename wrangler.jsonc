@@ -1,0 +1,17 @@
+{
+  "name": "appz4fun-tmdbhelper",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "tmdbhelper.xbmc4lyfe.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./build/site",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}

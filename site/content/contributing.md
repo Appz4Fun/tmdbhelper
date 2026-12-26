@@ -54,4 +54,4 @@ The `docs` workflow rebuilds the opkg feed from `main`. opkg upgrades only to a 
 
 ## The site
 
-The site source is in `site/`. Pages are Markdown with TOML front matter in `site/content`, and `site/site.toml` sets the navigation. `site/build.py` renders them with the templates and the Oxide theme from the RustyGet documentation site. The `docs` workflow builds and checks the site on every push, and deploys it to GitHub Pages from `main`.
+The site source is in `site/`. Pages are Markdown with TOML front matter in `site/content`, and `site/site.toml` sets the navigation. `site/build.py` renders them with the templates and the Oxide theme from the RustyGet documentation site. The `docs` workflow builds and checks the site on every push, and deploys it to Cloudflare from `main`.

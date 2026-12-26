@@ -19,7 +19,7 @@ The feed uses HTTPS, so opkg needs `wget-ssl` and `ca-bundle` first:
 ```bash
 opkg update
 opkg install wget-ssl ca-bundle
-echo 'src/gz warmup-rs https://appz4fun.github.io/tmdbhelper/opkg/aarch64-k3.10' >> /opt/etc/opkg.conf
+echo 'src/gz warmup-rs https://tmdbhelper.xbmc4lyfe.com/opkg/aarch64-k3.10' >> /opt/etc/opkg.conf
 opkg update
 opkg install warmup-rs
 ```

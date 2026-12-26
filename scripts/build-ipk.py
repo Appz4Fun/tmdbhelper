@@ -85,7 +85,7 @@ def main():
     fields = (
         f"Package: warmup-rs\nVersion: {version}\nSection: multimedia\n"
         f"Architecture: {ARCH}\nLicense: GPL-3.0-or-later\n"
-        f"URL: https://appz4fun.github.io/tmdbhelper/\n"
+        f"URL: https://tmdbhelper.xbmc4lyfe.com/\n"
     )
     description = "Description:  Fills the TMDBHelper metadata cache and the Kodi image cache by writing directly to SQLite.\n"
     control = (

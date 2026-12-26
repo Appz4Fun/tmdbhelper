@@ -2,7 +2,7 @@
 """Build the documentation site.
 
 Reads Markdown pages from site/content, renders them with the Jinja templates
-in site/templates, and writes a static site that GitHub Pages can serve.
+in site/templates, and writes a static site that Cloudflare can serve.
 The page layout and the Oxide theme come from the RustyGet documentation site.
 
     python3 site/build.py --out build/site
@@ -274,7 +274,6 @@ def build(out: Path) -> None:
     )
     prepare_output(out)
     shutil.copytree(SITE / "assets", out / "assets")
-    (out / ".nojekyll").write_text("")
 
     index = []
     for i, page in enumerate(order):
@@ -293,7 +292,7 @@ def build(out: Path) -> None:
         for section in page.sections:
             index.append(section)
 
-    # GitHub Pages serves 404.html at whatever path was missing, so its links
+    # Cloudflare serves 404.html at whatever path was missing, so its links
     # start at the site's base path instead of being relative
     base_path = urlsplit(config["site"]["base_url"]).path or "/"
     not_found = Page(slug="404", source="", meta={"title": "Page not found", "description": "The page does not exist."})
