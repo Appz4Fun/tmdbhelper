@@ -118,6 +118,7 @@ jobs:
           npx --yes wrangler@4.177.0 versions upload --tag "$tag"
           npx --yes wrangler@4.177.0 versions deploy --version-tag "$tag" --percentage 100 --yes
       - name: Verify live HTML and package feed over HTTPS
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           cd build/site
