@@ -31,7 +31,7 @@ jobs:
           )
         )
       )
-    runs-on: [self-hosted, home-linux]
+    runs-on: [self-hosted, home-linux-any]
     environment: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'cloudflare' || 'validation' }}
     timeout-minutes: 65
     steps:
